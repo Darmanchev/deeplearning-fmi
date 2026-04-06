@@ -1,3 +1,4 @@
 .idea
 .venv
+.DS_Store
 hw1/cards-image-datasetclassification
