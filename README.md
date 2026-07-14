@@ -4,42 +4,42 @@
 ![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
 ![Jupyter Notebook](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white)
 
-Этот репозиторий содержит мои практические задания и проекты по курсу **Глубокого обучения (Deep Learning)** на факультете математики и информатики (FMI).
+This repository contains my practical assignments and projects for the **Deep Learning** course at the Faculty of Mathematics and Informatics (FMI).
 
-## 💡 О проекте
+## 💡 About the Project
 
-В рамках курса я изучал фундаментальные и продвинутые концепции нейронных сетей, применяя их на практике с использованием фреймворка PyTorch. Основной фокус проектов сделан на решении задач компьютерного зрения (Computer Vision) и обработки последовательностей (Sequence Modeling).
+Throughout this course, I explored both fundamental and advanced concepts of neural networks, applying them practically using the PyTorch framework. The projects primarily focus on solving problems in Computer Vision and Sequence Modeling.
 
-## 🚀 Этапы создания и структура
+## 🚀 Development Stages and Structure
 
-Проект разделен на несколько этапов-заданий (домашних работ):
+The project is divided into several assignment stages (homeworks):
 
-### 1. Классификация изображений (`hw1/`)
-- **Суть:** Разработка и обучение нейронных сетей для задачи классификации изображений.
-- **Модели:** Использование сверточных нейронных сетей (CNN), а также перенос обучения (Transfer Learning) на базе архитектуры **ResNet18**.
-- **Инструменты:** PyTorch, TorchVision.
+### 1. Image Classification (`hw1/`)
+- **Core Concept:** Designing and training neural networks for image classification tasks.
+- **Models Used:** Convolutional Neural Networks (CNNs) and Transfer Learning based on the **ResNet18** architecture.
+- **Tools:** PyTorch, TorchVision.
 
-### 2. Моделирование последовательностей (`hw2/`)
-- **Суть:** Работа с последовательными данными (Sequence Models).
-- **Модели:** Рекуррентные нейронные сети (RNN), LSTM / GRU. Применение для анализа временных рядов или обработки естественного языка (NLP).
+### 2. Sequence Modeling (`hw2/`)
+- **Core Concept:** Working with sequential data.
+- **Models Used:** Recurrent Neural Networks (RNNs), LSTM / GRU. Applied to time-series analysis or Natural Language Processing (NLP).
 
-## ⚙️ Установка и запуск
+## ⚙️ Installation and Setup
 
-Для запуска ноутбуков локально вам потребуется Python и установленные зависимости.
+To run the notebooks locally, you will need Python and the required dependencies installed.
 
-1. Клонируйте репозиторий:
+1. Clone the repository:
    ```bash
    git clone https://github.com/Darmanchev/deeplearning-fmi.git
    cd deeplearning-fmi
    ```
-2. Установите зависимости:
+2. Install the dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Запустите Jupyter Notebook:
+3. Run Jupyter Notebook:
    ```bash
    jupyter notebook
    ```
 
 ---
-*Создано с увлечением к машинному обучению и искусственному интеллекту.* 🤖
+*Created with a passion for Machine Learning and Artificial Intelligence.* 🤖
