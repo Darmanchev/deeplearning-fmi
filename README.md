@@ -1,45 +1,51 @@
-# 🧠 Deep Learning FMI
+# Deep Learning — FMI Assignments
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
-![PyTorch](https://img.shields.io/badge/PyTorch-%23EE4C2C.svg?style=for-the-badge&logo=PyTorch&logoColor=white)
-![Jupyter Notebook](https://img.shields.io/badge/jupyter-%23FA0F00.svg?style=for-the-badge&logo=jupyter&logoColor=white)
+This repository contains my practical work for the FMI Deep Learning course. I used the assignments to compare transfer learning for image classification with sequence models for text.
 
-This repository contains my practical assignments and projects for the **Deep Learning** course at the Faculty of Mathematics and Informatics (FMI).
+## Homework 1: playing-card classification
 
-## 💡 About the Project
+The task is to classify card images into 53 classes. I fine-tuned pretrained **ResNet18** and **EfficientNet-B0** models instead of training a convolutional network from zero.
 
-Throughout this course, I explored both fundamental and advanced concepts of neural networks, applying them practically using the PyTorch framework. The projects primarily focus on solving problems in Computer Vision and Sequence Modeling.
+I chose transfer learning because the dataset is much smaller than ImageNet, while low-level visual features such as edges, shapes and textures are still useful. The main difficulty was that many classes differ only by a small suit symbol or number. Data augmentation helped, but too much cropping or rotation could also remove the details that separate two cards.
 
-## 🚀 Development Stages and Structure
+Saved notebook results:
 
-The project is divided into several assignment stages (homeworks):
+- ResNet18: **92.83% test accuracy**;
+- EfficientNet-B0: up to **97.36% validation accuracy** in the saved run.
 
-### 1. Image Classification (`hw1/`)
-- **Core Concept:** Designing and training neural networks for image classification tasks.
-- **Models Used:** Convolutional Neural Networks (CNNs) and Transfer Learning based on the **ResNet18** architecture.
-- **Tools:** PyTorch, TorchVision.
+## Homework 2: Emojify
 
-### 2. Sequence Modeling (`hw2/`)
-- **Core Concept:** Working with sequential data.
-- **Models Used:** Recurrent Neural Networks (RNNs), LSTM / GRU. Applied to time-series analysis or Natural Language Processing (NLP).
+The second assignment maps short sentences to emoji classes. It starts with averaged pretrained GloVe vectors as a baseline and then uses an **LSTM** model.
 
-## ⚙️ Installation and Setup
+The averaged-vector model is simple and can generalize to words that were not present in the small training set. The LSTM is useful because it can preserve word order instead of reducing the whole sentence to one average vector. The difficult part was working with a very small dataset and keeping tokenization, unknown words and tensor shapes consistent.
 
-To run the notebooks locally, you will need Python and the required dependencies installed.
+## Repository structure
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Darmanchev/deeplearning-fmi.git
-   cd deeplearning-fmi
-   ```
-2. Install the dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Run Jupyter Notebook:
-   ```bash
-   jupyter notebook
-   ```
+```text
+hw1/Assignment_Image_Classification.ipynb  assignment description/setup
+hw1/main.ipynb                             my ResNet/EfficientNet experiments
+hw1/resnet18-f37072fd.pth                  saved model weights
+hw2/Assignment_Sequence_Models.ipynb       GloVe and LSTM assignment
+requirements.txt                           exported development environment
+```
 
----
-*Created with a passion for Machine Learning and Artificial Intelligence.* 🤖
+## How to run
+
+The notebooks were developed with Kaggle downloads and GPU/Apple Silicon acceleration. Google Colab is the easiest option: upload a notebook, add your Kaggle API token when requested and run the cells in order.
+
+For a minimal local setup:
+
+```bash
+git clone https://github.com/Darmanchev/deeplearning-fmi.git
+cd deeplearning-fmi
+python -m venv .venv
+source .venv/bin/activate
+pip install jupyter torch torchvision pandas numpy matplotlib kaggle
+jupyter notebook
+```
+
+`hw1/main.ipynb` currently selects `mps` directly. Change the device to `cuda` or `cpu` when running on another machine.
+
+## Current status and next steps
+
+Both assignments and their saved outputs are present. The current `requirements.txt` is a full environment export with many unrelated packages and CUDA-specific versions, so it is not yet a clean reproducible setup. I would replace it with minimal dependencies, make device selection automatic, move repeated training code into functions, save the best checkpoint by validation loss and add final test metrics for every compared model.
